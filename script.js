@@ -4,10 +4,7 @@ const headingSmall = document.createElement('h3');
 const outerDiv = document.createElement('div');
 const heading = document.createElement('h1');
 const cardPara = document.createElement('p');
-const btn = document.createElement('button');
-// console.log(container);
-
-// console.log(para);
+const labels = ['Apply Now', 'Submit', 'Cancel'];
 
 para.textContent = "Hey I'm red!";
 para.style.color = "red";
@@ -25,10 +22,16 @@ cardPara.textContent = "ME TOO!";
 outerDiv.appendChild(heading);
 outerDiv.appendChild(cardPara);
 
-btn.textContent = "Click me";
-btn.addEventListener('click', (e) => {
-    console.log('Button clicked');
-});
+labels.forEach((label, index) => {
+    const btn = document.createElement('button');
+    btn.textContent = label;
+    btn.id = `btn${index}`
 
-container.appendChild(btn);
+    btn.addEventListener('click', (e) => {
+        console.log(btn.id);
+    })
+
+    container.appendChild(btn);
+})
+
 container.appendChild(outerDiv);
