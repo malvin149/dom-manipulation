@@ -4,6 +4,7 @@ const headingSmall = document.createElement('h3');
 const outerDiv = document.createElement('div');
 const heading = document.createElement('h1');
 const cardPara = document.createElement('p');
+const btn = document.createElement('button');
 // console.log(container);
 
 // console.log(para);
@@ -24,4 +25,10 @@ cardPara.textContent = "ME TOO!";
 outerDiv.appendChild(heading);
 outerDiv.appendChild(cardPara);
 
+btn.textContent = "Click me";
+btn.addEventListener('click', (e) => {
+    console.log('Button clicked');
+});
+
+container.appendChild(btn);
 container.appendChild(outerDiv);
